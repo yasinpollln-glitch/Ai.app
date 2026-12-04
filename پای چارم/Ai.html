@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت مینیمال | ساخته شده توسط یاسین اسمعیلیان</title>
+    <meta name="author" content="یاسین اسمعیلیان">
+    <meta name="description" content="چت مینیمال نسخه ۱ - طراحی و توسعه توسط یاسین اسمعیلیان">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ساخته شده توسط: یاسین اسمعیلیان
+         این پروژه توسط یاسین اسمعیلیان طراحی و توسعه داده شده است.
+         ═══════════════════════════════════════════════════════════ -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Vazirmatn', 'Tahoma', sans-serif;
+        }
+
+        body {
+            background: #f7f9fc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .creator-header {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 1.2rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            border: 1px solid #e4ecf2;
+            font-size: 0.8rem;
+            color: #5e6f7e;
+        }
+
+        .creator-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #1d5a6d;
+        }
+
+        .creator-header .brand .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2f7a8c;
+            display: inline-block;
+        }
+
+        .creator-header .signature {
+            font-size: 0.75rem;
+            color: #7a8f9c;
+            font-style: italic;
+        }
+
+        .creator-header .signature strong {
+            color: #1d5a6d;
+            font-weight: 600;
+        }
+
+        .app-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 20, 30, 0.1), 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .register-view {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .register-header {
+            text-align: center;
+        }
+
+        .register-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0b2b3e;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+        }
+
+        .register-header p {
+            color: #5e6f7e;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3b4f;
+            padding-right: 0.25rem;
+        }
+
+        .form-group input {
+            padding: 0.9rem 1.2rem;
+            border: 1.5px solid #dbe2e9;
+            border-radius: 1.5rem;
+            font-size: 1rem;
+            background: #ffffff;
+            transition: 0.15s;
+            outline: none;
+            color: #0d2c3d;
+        }
+
+        .form-group input:focus {
+            border-color: #2f7a8c;
+            box-shadow: 0 0 0 3px rgba(47, 122, 140, 0.15);
+        }
+
+        .btn-primary {
+            background: #1d5a6d;
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 16px -6px rgba(21, 70, 85, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #134b5c;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .chat-view {
+            display: none;
+            flex-direction: column;
+            height: 560px;
+            max-height: 70vh;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e4ecf2;
+            flex-shrink: 0;
+        }
+
+        .chat-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b2b3e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-header h2 span {
+            background: #d0e6ee;
+            color: #135d70;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .user-badge {
+            background: #eef3f8;
+            color: #21586b;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem 0.2rem 1.2rem 0.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            max-width: 85%;
+            animation: messageFade 0.2s ease;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .message.user .avatar {
+            background: #1d5a6d;
+            color: white;
+        }
+
+        .message.bot .avatar {
+            background: #e1edf3;
+            color: #1d5a6d;
+        }
+
+        .bubble {
+            padding: 0.75rem 1.1rem;
+            border-radius: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-break: break-word;
+            background: #f1f6fa;
+            color: #113946;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .message.user .bubble {
+            background: #1d5a6d;
+            color: white;
+            border-bottom-right-radius: 0.4rem;
+        }
+
+        .message.bot .bubble {
+            background: #f1f6fa;
+            border-bottom-left-radius: 0.4rem;
+            border: 1px solid #deeaf1;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.75rem 1.1rem;
+            background: #f1f6fa;
+            border-radius: 1.5rem;
+            border-bottom-left-radius: 0.4rem;
+            border: 1px solid #deeaf1;
+            width: fit-content;
+        }
+
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: #5e7f8f;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounce 1.3s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.6rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e4ecf2;
+            flex-shrink: 0;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.9rem 1.3rem;
+            border: 1.5px solid #dbe2e9;
+            border-radius: 3rem;
+            font-size: 1rem;
+            outline: none;
+            background: #ffffff;
+            transition: 0.15s;
+            color: #0b2b3e;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #2f7a8c;
+            box-shadow: 0 0 0 3px rgba(47, 122, 140, 0.1);
+        }
+
+        .chat-input-area button {
+            background: #1d5a6d;
+            border: none;
+            color: white;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: 0.15s;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(21, 70, 85, 0.2);
+        }
+
+        .chat-input-area button:hover { background: #134b5c; }
+        .chat-input-area button:active { transform: scale(0.95); }
+
+        .logout-link {
+            background: none;
+            border: none;
+            color: #7a8f9c;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            text-align: left;
+            text-decoration: underline;
+            transition: color 0.15s;
+        }
+
+        .logout-link:hover { color: #1d5a6d; }
+
+        .creator-footer {
+            width: 100%;
+            max-width: 900px;
+            margin-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: #7a8f9c;
+            padding: 0.8rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e4ecf2;
+            flex-wrap: wrap;
+        }
+
+        .creator-footer a {
+            color: #1d5a6d;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #1d5a6d;
+        }
+
+        .creator-footer a:hover {
+            color: #134b5c;
+            border-bottom-style: solid;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            font-size: 0.65rem;
+            color: #b0c0cc;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            border: 1px solid #e4ecf2;
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: 0.3px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes messageFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        .messages-container::-webkit-scrollbar { width: 5px; }
+        .messages-container::-webkit-scrollbar-track { background: #f0f4f8; border-radius: 10px; }
+        .messages-container::-webkit-scrollbar-thumb { background: #cbd8e2; border-radius: 10px; }
+
+        @media (max-width: 550px) {
+            .app-wrapper { padding: 1.5rem 1rem; border-radius: 1.5rem; }
+            .register-header h1 { font-size: 1.6rem; }
+            .chat-view { height: 500px; }
+            .bubble { font-size: 0.85rem; padding: 0.6rem 0.9rem; }
+            .avatar { width: 28px; height: 28px; font-size: 0.9rem; }
+            .creator-header .signature { display: none; }
+            .watermark { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         هدر سازنده - طراحی شده توسط یاسین اسمعیلیان
+         ═══════════════════════════════════════════════════════════ -->
+    <header class="creator-header">
+        <div class="brand">
+            <span class="dot"></span>
+            چت مینیمال
+        </div>
+        <div class="signature">
+            طراحی و توسعه توسط <strong>یاسین اسمعیلیان</strong>
+        </div>
+    </header>
+
+    <div class="app-wrapper">
+        <div id="registerView" class="register-view">
+            <div class="register-header">
+                <h1>✨ چت مینیمال</h1>
+                <p>برای شروع، نام خود را وارد کنید</p>
+            </div>
+            <div class="form-group">
+                <label for="usernameInput">نام کاربری</label>
+                <input type="text" id="usernameInput" placeholder="مثلاً: سارا" autocomplete="off" maxlength="30">
+            </div>
+            <button class="btn-primary" id="registerBtn">ورود به چت</button>
+        </div>
+
+        <div id="chatView" class="chat-view">
+            <div class="chat-header">
+                <h2>
+                    <span>🟢 آنلاین</span>
+                    چت
+                </h2>
+                <div class="user-badge" id="userBadge">کاربر</div>
+            </div>
+            <div class="messages-container" id="messagesContainer">
+                <div class="message bot">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">سلام! خوش آمدی. هر سوالی داری بپرس.</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="messageInput" placeholder="پیام خود را بنویسید..." autocomplete="off">
+                <button id="sendBtn" aria-label="ارسال">➤</button>
+            </div>
+            <button class="logout-link" id="logoutBtn">خروج از حساب</button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         فوتر سازنده - طراحی شده توسط یاسین اسمعیلیان
+         ═══════════════════════════════════════════════════════════ -->
+    <footer class="creator-footer">
+        ساخته شده توسط
+        <a href="#" target="_blank" rel="noopener">یاسین اسمعیلیان</a>
+        <span>·</span>
+        <span>نسخه ۱</span>
+    </footer>
+
+    <div class="watermark">© یاسین اسمعیلیان — چت مینیمال</div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // کدهای جاوااسکریپت این پروژه توسط یاسین اسمعیلیان نوشته شده است
+        // ═══════════════════════════════════════════════════════════
+        (function() {
+            'use strict';
+
+            const registerView = document.getElementById('registerView');
+            const chatView = document.getElementById('chatView');
+            const usernameInput = document.getElementById('usernameInput');
+            const registerBtn = document.getElementById('registerBtn');
+            const userBadge = document.getElementById('userBadge');
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            const STORAGE_KEY = 'minimal_chat_user';
+
+            function checkLoggedIn() {
+                const storedUser = localStorage.getItem(STORAGE_KEY);
+                if (storedUser) {
+                    showChat(storedUser);
+                } else {
+                    showRegister();
+                }
+            }
+
+            function showRegister() {
+                registerView.style.display = 'flex';
+                chatView.style.display = 'none';
+                usernameInput.value = '';
+                usernameInput.focus();
+            }
+
+            function showChat(username) {
+                registerView.style.display = 'none';
+                chatView.style.display = 'flex';
+                userBadge.textContent = username;
+                messageInput.focus();
+                scrollToBottom();
+            }
+
+            function registerUser() {
+                const username = usernameInput.value.trim();
+                if (!username) {
+                    alert('لطفاً نام کاربری خود را وارد کنید.');
+                    return;
+                }
+                if (username.length < 2) {
+                    alert('نام کاربری باید حداقل ۲ حرف باشد.');
+                    return;
+                }
+                localStorage.setItem(STORAGE_KEY, username);
+                resetChatMessages(username);
+                showChat(username);
+            }
+
+            function resetChatMessages(username) {
+                messagesContainer.innerHTML = `
+                    <div class="message bot">
+                        <div class="avatar">🤖</div>
+                        <div class="bubble">سلام ${escapeHtml(username)}! خوش آمدی. هر سوالی داری بپرس.</div>
+                    </div>
+                `;
+                scrollToBottom();
+            }
+
+            function logout() {
+                localStorage.removeItem(STORAGE_KEY);
+                showRegister();
+                messagesContainer.innerHTML = `
+                    <div class="message bot">
+                        <div class="avatar">🤖</div>
+                        <div class="bubble">سلام! خوش آمدی. هر سوالی داری بپرس.</div>
+                    </div>
+                `;
+            }
+
+            function scrollToBottom() {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', sender);
+
+                const avatarDiv = document.createElement('div');
+                avatarDiv.classList.add('avatar');
+                avatarDiv.textContent = sender === 'user' ? '👤' : '🤖';
+
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.classList.add('bubble');
+                bubbleDiv.textContent = text;
+
+                messageDiv.appendChild(avatarDiv);
+                messageDiv.appendChild(bubbleDiv);
+                messagesContainer.appendChild(messageDiv);
+
+                scrollToBottom();
+            }
+
+            function showTypingIndicator() {
+                removeTypingIndicator();
+                const typingDiv = document.createElement('div');
+                typingDiv.classList.add('message', 'bot');
+                typingDiv.id = 'typingIndicator';
+
+                const avatarDiv = document.createElement('div');
+                avatarDiv.classList.add('avatar');
+                avatarDiv.textContent = '🤖';
+
+                const indicatorDiv = document.createElement('div');
+                indicatorDiv.classList.add('typing-indicator');
+                indicatorDiv.innerHTML = '<span></span><span></span><span></span>';
+
+                typingDiv.appendChild(avatarDiv);
+                typingDiv.appendChild(indicatorDiv);
+                messagesContainer.appendChild(typingDiv);
+                scrollToBottom();
+            }
+
+            function removeTypingIndicator() {
+                const existing = document.getElementById('typingIndicator');
+                if (existing) existing.remove();
+            }
+
+            function sendMessage() {
+                const text = messageInput.value.trim();
+                if (!text) return;
+
+                addMessage(text, 'user');
+                messageInput.value = '';
+                messageInput.focus();
+
+                showTypingIndicator();
+
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    addMessage('مدل بارگذاری میشود... (نسخه آزمایشی)', 'bot');
+                }, 700);
+            }
+
+            registerBtn.addEventListener('click', registerUser);
+            usernameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); registerUser(); }
+            });
+            sendBtn.addEventListener('click', sendMessage);
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+            });
+            logoutBtn.addEventListener('click', logout);
+
+            checkLoggedIn();
+
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                usernameInput.focus();
+            }
+        })();
+    </script>
+</body>
+</html>
